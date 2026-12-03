@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Owner Database Console — Resume Studio</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body class="auth-body">
+  <div class="app">
+    <header class="navbar">
+      <div class="navbar-container">
+        <div class="logo">
+          <span class="logo-title">Owner <span class="logo-accent">Database Console</span></span>
+          <span class="badge-green">Private</span>
+        </div>
+        <div class="nav-actions">
+          <a href="/" class="nav-btn" style="text-decoration:none;">Back to App</a>
+        </div>
+      </div>
+    </header>
+
+    <main class="main-container">
+      <section id="admin-lock-panel" class="panel" style="max-width:460px; margin: 40px auto;">
+        <h2 style="font-size:18px; margin-bottom:6px;">Owner Authentication</h2>
+        <p class="col-desc" style="display:block; margin-bottom:16px;">Enter your Admin Key to view registered accounts and download the Excel database.</p>
+
+        <form id="admin-unlock-form" autocomplete="off">
+          <div class="field-group">
+            <label class="field-label" for="admin-key-input">Admin Key</label>
+            <input type="password" id="admin-key-input" value="" autocomplete="new-password" placeholder="Enter your ADMIN_KEY" required />
+          </div>
+          <p id="admin-error" class="error-msg" style="text-align:left; margin-bottom:10px;"></p>
+          <button type="submit" class="primary-btn-blue">Unlock Excel Database</button>
+        </form>
+      </section>
+
+      <section id="admin-data-panel" class="panel hidden">
+        <div class="col-header-row" style="margin-bottom:20px;">
+          <div>
+            <h2>Excel Database Records</h2>
+            <span id="admin-storage-info" class="col-desc"></span>
+          </div>
+          <div style="display:flex; gap:8px;">
+            <button id="admin-refresh-btn" class="btn-outline">Refresh</button>
+            <button id="admin-download-btn" class="btn-green">Download Excel (.xlsx)</button>
+          </div>
+        </div>
+
+        <div class="autofill-meta-row" style="margin-bottom:18px;">
+          <span id="admin-users-count" class="meta-pill">Users: 0</span>
+          <span id="admin-analyses-count" class="meta-pill">Analyses: 0</span>
+        </div>
+
+        <div class="card-mono" style="margin-bottom:18px; overflow-x:auto;">
+          <h3 class="card-title">Registered Users</h3>
+          <table id="admin-users-table" style="width:100%; border-collapse:collapse; font-size:13px;">
+            <thead>
+              <tr style="text-align:left; border-bottom:1px solid var(--border-strong);">
+                <th style="padding:8px;">ID</th>
+                <th style="padding:8px;">Full Name</th>
+                <th style="padding:8px;">Email</th>
+                <th style="padding:8px;">Phone</th>
+                <th style="padding:8px;">Registered At</th>
+                <th style="padding:8px;">Last Login</th>
+              </tr>
+            </thead>
+            <tbody></tbody>
+          </table>
+        </div>
+
+        <div class="card-mono" style="overflow-x:auto;">
+          <h3 class="card-title">Resume ATS Analyses</h3>
+          <table id="admin-analyses-table" style="width:100%; border-collapse:collapse; font-size:13px;">
+            <thead>
+              <tr style="text-align:left; border-bottom:1px solid var(--border-strong);">
+                <th style="padding:8px;">Record ID</th>
+                <th style="padding:8px;">User Email</th>
+                <th style="padding:8px;">Candidate</th>
+                <th style="padding:8px;">Target Role</th>
+                <th style="padding:8px;">ATS Score</th>
+                <th style="padding:8px;">Created At</th>
+              </tr>
+            </thead>
+            <tbody></tbody>
+          </table>
+        </div>
+      </section>
+    </main>
+
+    <footer class="footer-theme">
+      <p>Created by Devarsh Soni</p>
+    </footer>
+  </div>
+
+  <script src="admin.js"></script>
+</body>
+</html>

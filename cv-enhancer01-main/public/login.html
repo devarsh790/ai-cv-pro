@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Sign In — Resume Studio</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body class="auth-body">
+  <div class="auth-shell">
+    <header class="auth-topbar">
+      <div class="logo">
+        <span class="logo-title">Resume <span class="logo-accent">Studio</span></span>
+        <span class="badge-green">ATS Ready</span>
+      </div>
+      <div class="nav-actions">
+        <a href="/login" class="nav-btn primary">Sign In</a>
+        <a href="/signup" class="nav-btn">Sign Up</a>
+      </div>
+    </header>
+
+    <main class="auth-main">
+      <section class="auth-card">
+        <div class="auth-card-head">
+          <h1>Sign in to your account</h1>
+          <p>Access the ATS resume parser, Pepper AI assistant, and PDF builder.</p>
+        </div>
+
+        <form id="login-form" class="auth-form" autocomplete="off">
+          <div class="field-group">
+            <label class="field-label" for="login-identifier">Email or Phone Number</label>
+            <input type="text" id="login-identifier" name="identifier" value="" autocomplete="off" placeholder="Enter your registered email or phone" required />
+          </div>
+
+          <div class="field-group">
+            <label class="field-label" for="login-password">Password</label>
+            <div class="password-wrap">
+              <input type="password" id="login-password" name="password" value="" autocomplete="new-password" placeholder="Enter your password" required />
+              <button type="button" class="toggle-pw-btn" data-target="login-password">Show</button>
+            </div>
+          </div>
+
+          <p id="auth-error" class="error-msg auth-error"></p>
+
+          <button type="submit" id="login-submit-btn" class="primary-btn-blue">Sign In</button>
+        </form>
+
+        <div class="auth-switch">
+          New here? <a href="/signup">Create an account</a>
+        </div>
+      </section>
+    </main>
+
+    <div id="cookie-banner" class="cookie-banner hidden">
+      <p>This site uses essential HTTP-only session cookies to keep you signed in securely.</p>
+      <div class="cookie-actions">
+        <button type="button" id="cookie-accept-btn" class="btn-green-sm">Accept Cookies</button>
+        <button type="button" id="cookie-essential-btn" class="btn-outline-sm">Essential Only</button>
+      </div>
+    </div>
+
+    <footer class="footer-theme">
+      <p>Created by Devarsh Soni</p>
+    </footer>
+  </div>
+
+  <script src="auth.js"></script>
+</body>
+</html>
