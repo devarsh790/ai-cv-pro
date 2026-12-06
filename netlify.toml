@@ -1,0 +1,10 @@
+# The app lives in the cv-enhancer01-main/ subfolder, so it is the base directory.
+# `command` and `publish` below are relative to that base directory.
+[build]
+  base = "cv-enhancer01-main"
+  command = "npm run build"
+  publish = "public"
+
+[build.environment]
+  # Netlify Server (which runs the Express backend) requires Node.js 24+.
+  NODE_VERSION = "24"
